@@ -173,7 +173,11 @@ ShopHub didn't request.
 
 ## Demo video
 
-📺 Demo video: _link to be added_ (`TODO: DEMO_VIDEO_URL`)
+📺 [Demo video (MP4, 152 MB)](https://github.com/nikola031ue/shophub-project-spec/releases/download/demo-2026-12-04/Demo.mp4).
+It's attached to the [`demo-2026-12-04` release](https://github.com/nikola031ue/shophub-project-spec/releases/tag/demo-2026-12-04)
+because GitHub doesn't accept files over 100 MB in the repository.
+
+![ShopHub panel with MetaMask on Sepolia](Shop%20hub%201.png)
 
 ## Known limitations
 
