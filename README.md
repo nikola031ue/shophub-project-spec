@@ -76,58 +76,58 @@ In this README, paths start with the submodule folder, for example `shop/src/Sho
 
 ## Requirements → where they are implemented
 
-Status: ✅ met, ◑ met except for the optional part, ⚠️ recorded deviation.
+Status: **Met**; **Met, optional part not done**; **Deviation** (recorded in the constitution).
 
 ### ShopHub (1.x)
 
 | Req. | What | Where | Status |
 |---|---|---|---|
-| 1.1 | Registration and sign-in before the panel | Pages: `shophub/src/ShopHub.Web/src/app/auth/` (`register.ts`, `signin.ts`, `guards.ts`). API: `shophub/src/ShopHub.Api/Accounts/AccountEndpoints.cs`, `Accounts.cs`. Sessions, lockout and rate limits: `shophub/src/ShopHub.Api/Auth/` | ◑ Web3 wallet sign-in (optional) not implemented |
-| 1.2 | Create a shop (name, availability `standard`/`high`, payout wallet, database `standard`/`light`) and deploy it with the operator's CRDs | Form: `shophub/src/ShopHub.Web/src/app/shops/shop-create.ts`. API: `shophub/src/ShopHub.Api/Shops/ShopEndpoints.cs`. Shop, Wallet and DiscordChannel written in `shophub/src/ShopHub.Api/Shops/KubeGateway.cs`. Drift recovery: `Reconciler.cs` | ✅ |
-| 1.2 | Open the shop in a new tab, change its settings, delete it | `shophub/src/ShopHub.Web/src/app/shops/shop-list.ts`, `shop-edit.ts`, `shop-delete.ts`, `admin-password.ts` (shows the shop admin password) | ✅ |
-| 1.2 | Databases through their operators | `shop-operator/internal/resources/resources.go`: a CNPG `Cluster` or an OT `Redis` per shop. Operators: `kube-state/clusters/local/cnpg/`, `kube-state/clusters/local/redis-operator/` | ✅ |
+| 1.1 | Registration and sign-in before the panel | Pages: `shophub/src/ShopHub.Web/src/app/auth/` (`register.ts`, `signin.ts`, `guards.ts`). API: `shophub/src/ShopHub.Api/Accounts/AccountEndpoints.cs`, `Accounts.cs`. Sessions, lockout and rate limits: `shophub/src/ShopHub.Api/Auth/` | Met, optional part not done: Web3 wallet sign-in (optional) not implemented |
+| 1.2 | Create a shop (name, availability `standard`/`high`, payout wallet, database `standard`/`light`) and deploy it with the operator's CRDs | Form: `shophub/src/ShopHub.Web/src/app/shops/shop-create.ts`. API: `shophub/src/ShopHub.Api/Shops/ShopEndpoints.cs`. Shop, Wallet and DiscordChannel written in `shophub/src/ShopHub.Api/Shops/KubeGateway.cs`. Drift recovery: `Reconciler.cs` | Met |
+| 1.2 | Open the shop in a new tab, change its settings, delete it | `shophub/src/ShopHub.Web/src/app/shops/shop-list.ts`, `shop-edit.ts`, `shop-delete.ts`, `admin-password.ts` (shows the shop admin password) | Met |
+| 1.2 | Databases through their operators | `shop-operator/internal/resources/resources.go`: a CNPG `Cluster` or an OT `Redis` per shop. Operators: `kube-state/clusters/local/cnpg/`, `kube-state/clusters/local/redis-operator/` | Met |
 
 ### Shop (2.x)
 
 | Req. | What | Where | Status |
 |---|---|---|---|
-| 2.1 | Admin adds, edits and deletes items (name, quantity in stock, price) | Page: `shop/src/Shop.Web/src/app/admin/items.ts`. API: `shop/src/Shop.Api/Endpoints/Admin.cs`. Model: `shop/src/Shop.Api/Domain/Item.cs`, `Money.cs`. Admin sign-in: `shop/src/Shop.Api/Auth/AdminAuth.cs` | ✅ |
-| 2.2 | Admin lists orders | `shop/src/Shop.Web/src/app/admin/orders/orders.ts`, `shop/src/Shop.Api/Endpoints/Admin.cs` (orders, payments) | ✅ |
-| 2.3 | Customer searches items and adds them to the cart | `shop/src/Shop.Web/src/app/store/storefront.ts` (search, paging), `cart.ts`, `cart-page.ts`; `shop/src/Shop.Api/Endpoints/Public.cs` | ✅ |
-| 2.4 | Pay for the cart in crypto on a testnet with a Web3 wallet | MetaMask: `shop/src/Shop.Web/src/app/store/wallet.ts`, `order-page.ts`, `shared/eip1193.ts`. Orders and payments: `shop/src/Shop.Api/Domain/Order.cs`, `Payments.cs`, `shop/src/Shop.Api/Payments/ExpiryJob.cs`, `shop/src/Shop.Api/Endpoints/Internal.cs` (chain events from the operator). Chain watcher: `shop-operator/internal/chain/`. Token: `shop-operator/contracts/` (mUSDT on Sepolia) | ✅ |
+| 2.1 | Admin adds, edits and deletes items (name, quantity in stock, price) | Page: `shop/src/Shop.Web/src/app/admin/items.ts`. API: `shop/src/Shop.Api/Endpoints/Admin.cs`. Model: `shop/src/Shop.Api/Domain/Item.cs`, `Money.cs`. Admin sign-in: `shop/src/Shop.Api/Auth/AdminAuth.cs` | Met |
+| 2.2 | Admin lists orders | `shop/src/Shop.Web/src/app/admin/orders/orders.ts`, `shop/src/Shop.Api/Endpoints/Admin.cs` (orders, payments) | Met |
+| 2.3 | Customer searches items and adds them to the cart | `shop/src/Shop.Web/src/app/store/storefront.ts` (search, paging), `cart.ts`, `cart-page.ts`; `shop/src/Shop.Api/Endpoints/Public.cs` | Met |
+| 2.4 | Pay for the cart in crypto on a testnet with a Web3 wallet | MetaMask: `shop/src/Shop.Web/src/app/store/wallet.ts`, `order-page.ts`, `shared/eip1193.ts`. Orders and payments: `shop/src/Shop.Api/Domain/Order.cs`, `Payments.cs`, `shop/src/Shop.Api/Payments/ExpiryJob.cs`, `shop/src/Shop.Api/Endpoints/Internal.cs` (chain events from the operator). Chain watcher: `shop-operator/internal/chain/`. Token: `shop-operator/contracts/` (mUSDT on Sepolia) | Met |
 
 ### Kubernetes (3.x)
 
 | Req. | What | Where | Status |
 |---|---|---|---|
-| 3.1 | CRDs `Shop` (2 or 3 replicas), `DiscordChannel`, `Wallet` | Types: `shop-operator/api/v1alpha1/` (`shop_types.go`, `discordchannel_types.go`, `wallet_types.go`). Controllers: `shop-operator/internal/controller/`. Discord client: `shop-operator/internal/discord/`. Key generation for generated wallets: `shop-operator/internal/wallet/`. CRD manifests: `shop-operator/config/crd/bases/` | ✅ |
-| 3.2 | Helm chart that deploys the operator and installs its CRDs | `helm-charts/charts/shop-operator/` (`templates/crds.yaml`, `deployment.yaml`, `rbac.yaml`, `admission-policy.yaml`) | ✅ |
-| 3.3 | ShopHub Helm chart that uses the operator's CRDs and prometheus-stack | `helm-charts/charts/shophub/`: the app, its CNPG database, Ingress, and a Role on `shophub.io` resources in `shops`. Its `charts/monitoring/` subchart holds the dashboards, alert rules and ServiceMonitor for kube-prometheus-stack. Platform alert channel: `helm-charts/charts/shophub-discord/` | ✅ |
+| 3.1 | CRDs `Shop` (2 or 3 replicas), `DiscordChannel`, `Wallet` | Types: `shop-operator/api/v1alpha1/` (`shop_types.go`, `discordchannel_types.go`, `wallet_types.go`). Controllers: `shop-operator/internal/controller/`. Discord client: `shop-operator/internal/discord/`. Key generation for generated wallets: `shop-operator/internal/wallet/`. CRD manifests: `shop-operator/config/crd/bases/` | Met |
+| 3.2 | Helm chart that deploys the operator and installs its CRDs | `helm-charts/charts/shop-operator/` (`templates/crds.yaml`, `deployment.yaml`, `rbac.yaml`, `admission-policy.yaml`) | Met |
+| 3.3 | ShopHub Helm chart that uses the operator's CRDs and prometheus-stack | `helm-charts/charts/shophub/`: the app, its CNPG database, Ingress, and a Role on `shophub.io` resources in `shops`. Its `charts/monitoring/` subchart holds the dashboards, alert rules and ServiceMonitor for kube-prometheus-stack. Platform alert channel: `helm-charts/charts/shophub-discord/` | Met |
 
 ### Observability (4.1)
 
 | What | Where | Status |
 |---|---|---|
-| Metrics, logs and traces for every shop, shown on Grafana | Stack: `kube-state/clusters/local/monitoring/`, `loki/`, `alloy/`, `tempo/`. Shop metrics and tracing: `shop/src/Shop.Api/Observability/`. PodMonitors: `helm-charts/charts/shop-operator/templates/monitoring.yaml` | ✅ |
-| A dashboard per shop | Template: `helm-charts/charts/shop-operator/files/shop-dashboard.json`. The operator creates one per shop in `shop-operator/internal/resources/monitoring.go` | ✅ |
-| CPU, memory, file system, network; requests, 2xx/3xx, 4xx/5xx and 404 by path over 24 h; unique visitors; traffic in GB | Panels in the per-shop dashboard template above. Request counts come from Traefik's access log in Loki | ✅ |
-| Only maintainers can open Grafana | Anonymous access is off and the sign-in is a hand-made Secret (`kube-state/clusters/local/monitoring/values.yaml`). ShopHub has no link to Grafana | ◑ per-owner Grafana access (optional) not implemented |
-| Alerts to the shop's own Discord channel | The operator creates a per-shop `AlertmanagerConfig` that sends to the channel's webhook Secret (`shop-operator/internal/resources/monitoring.go`). Rules: `helm-charts/charts/shophub/charts/monitoring/templates/rules.yaml` (group `shops`) | ✅ |
-| Cluster metrics and cluster alerts | node-exporter and kube-state-metrics from kube-prometheus-stack. Platform dashboard: `helm-charts/charts/shophub/charts/monitoring/dashboards/platform.json`. Rules in groups `cluster`, `platform` and `monitoring` of the same `rules.yaml`, sent to `platform-alerts` (`helm-charts/charts/shophub-discord/templates/alertmanagerconfig.yaml`) | ✅ |
+| Metrics, logs and traces for every shop, shown on Grafana | Stack: `kube-state/clusters/local/monitoring/`, `loki/`, `alloy/`, `tempo/`. Shop metrics and tracing: `shop/src/Shop.Api/Observability/`. PodMonitors: `helm-charts/charts/shop-operator/templates/monitoring.yaml` | Met |
+| A dashboard per shop | Template: `helm-charts/charts/shop-operator/files/shop-dashboard.json`. The operator creates one per shop in `shop-operator/internal/resources/monitoring.go` | Met |
+| CPU, memory, file system, network; requests, 2xx/3xx, 4xx/5xx and 404 by path over 24 h; unique visitors; traffic in GB | Panels in the per-shop dashboard template above. Request counts come from Traefik's access log in Loki | Met |
+| Only maintainers can open Grafana | Anonymous access is off and the sign-in is a hand-made Secret (`kube-state/clusters/local/monitoring/values.yaml`). ShopHub has no link to Grafana | Met, optional part not done: per-owner Grafana access (optional) not implemented |
+| Alerts to the shop's own Discord channel | The operator creates a per-shop `AlertmanagerConfig` that sends to the channel's webhook Secret (`shop-operator/internal/resources/monitoring.go`). Rules: `helm-charts/charts/shophub/charts/monitoring/templates/rules.yaml` (group `shops`) | Met |
+| Cluster metrics and cluster alerts | node-exporter and kube-state-metrics from kube-prometheus-stack. Platform dashboard: `helm-charts/charts/shophub/charts/monitoring/dashboards/platform.json`. Rules in groups `cluster`, `platform` and `monitoring` of the same `rules.yaml`, sent to `platform-alerts` (`helm-charts/charts/shophub-discord/templates/alertmanagerconfig.yaml`) | Met |
 
 ### DevOps (5.1–5.3)
 
 | Req. | What | Where | Status |
 |---|---|---|---|
-| 5.1 | Trunk-based development, linear history | Every repository works on `main` only, with squash merges. The five code repositories and `shophub-specs` protect `main`, require linear history and block force pushes. There is no `develop` branch under trunk-based development | ✅ |
-| 5.1 | A PR needs a team member's approval | Solo project: 0 required approvals, with a self-review and required CI instead (`shophub-specs/.specify/memory/constitution.md`, deviation D-1) | ⚠️ D-1 |
-| 5.1 | PR pipeline that builds and runs unit and integration tests, and blocks the merge if it fails | `.github/workflows/ci.yaml` in `shophub`, `shop` and `shop-operator`; `helm-charts/.github/workflows/charts.yaml`; `kube-state/.github/workflows/validate.yaml`. Their checks are required in branch protection (see each repository's README) | ✅ |
-| 5.1 | Conventional Commits | `.github/workflows/pr-title.yaml` in every code repository calls the shared check in `helm-charts/.github/workflows/reusable-pr-title.yaml`. Squash merges land with the PR title | ✅ |
-| 5.1 | One repository per microservice | `shophub`, `shop` and `shop-operator` each have their own repository | ✅ |
-| 5.2 | CI builds and runs unit and integration tests with Testcontainers | `ci.yaml` jobs `lint`, `test` and `image`. Testcontainers (PostgreSQL, Redis, K3s): `shop/tests/Shop.Api.Tests/Integration/`, `shophub/tests/ShopHub.Api.Tests/Integration/`. The operator uses envtest and anvil: `shop-operator/internal/controller/`, `shop-operator/internal/chain/` | ✅ |
-| 5.2 | Container image published with Semantic Versioning | `ci.yaml` job `release`: a `vX.Y.Z` tag on `main` publishes `ghcr.io/nikola031ue/<app>:X.Y.Z` and refuses to overwrite an existing version | ✅ |
-| 5.3 | `helm-charts` layout | `helm-charts/charts/{shop,shop-operator,shophub,shophub-discord}/`, checked by `helm-charts/.github/scripts/check-layout.sh`. `charts/shop` is a placeholder, because the operator deploys shops, not Helm | ✅ |
-| 5.3 | `kube-state` layout | `kube-state/clusters/local/cluster.yaml` and one folder per release with exactly `helm.yaml` and `values.yaml`, checked by `kube-state/.github/scripts/check-layout.sh`. The `helm.yaml` files are Flux objects, so Flux can adopt them later (the GitOps tool itself is optional and not used) | ✅ |
+| 5.1 | Trunk-based development, linear history | Every repository works on `main` only, with squash merges. The five code repositories and `shophub-specs` protect `main`, require linear history and block force pushes. There is no `develop` branch under trunk-based development | Met |
+| 5.1 | A PR needs a team member's approval | Solo project: 0 required approvals, with a self-review and required CI instead (`shophub-specs/.specify/memory/constitution.md`, deviation D-1) | Deviation D-1 |
+| 5.1 | PR pipeline that builds and runs unit and integration tests, and blocks the merge if it fails | `.github/workflows/ci.yaml` in `shophub`, `shop` and `shop-operator`; `helm-charts/.github/workflows/charts.yaml`; `kube-state/.github/workflows/validate.yaml`. Their checks are required in branch protection (see each repository's README) | Met |
+| 5.1 | Conventional Commits | `.github/workflows/pr-title.yaml` in every code repository calls the shared check in `helm-charts/.github/workflows/reusable-pr-title.yaml`. Squash merges land with the PR title | Met |
+| 5.1 | One repository per microservice | `shophub`, `shop` and `shop-operator` each have their own repository | Met |
+| 5.2 | CI builds and runs unit and integration tests with Testcontainers | `ci.yaml` jobs `lint`, `test` and `image`. Testcontainers (PostgreSQL, Redis, K3s): `shop/tests/Shop.Api.Tests/Integration/`, `shophub/tests/ShopHub.Api.Tests/Integration/`. The operator uses envtest and anvil: `shop-operator/internal/controller/`, `shop-operator/internal/chain/` | Met |
+| 5.2 | Container image published with Semantic Versioning | `ci.yaml` job `release`: a `vX.Y.Z` tag on `main` publishes `ghcr.io/nikola031ue/<app>:X.Y.Z` and refuses to overwrite an existing version | Met |
+| 5.3 | `helm-charts` layout | `helm-charts/charts/{shop,shop-operator,shophub,shophub-discord}/`, checked by `helm-charts/.github/scripts/check-layout.sh`. `charts/shop` is a placeholder, because the operator deploys shops, not Helm | Met |
+| 5.3 | `kube-state` layout | `kube-state/clusters/local/cluster.yaml` and one folder per release with exactly `helm.yaml` and `values.yaml`, checked by `kube-state/.github/scripts/check-layout.sh`. The `helm.yaml` files are Flux objects, so Flux can adopt them later (the GitOps tool itself is optional and not used) | Met |
 
 ## Bringing the cluster up
 
@@ -173,7 +173,7 @@ ShopHub didn't request.
 
 ## Demo video
 
-📺 [Demo video (MP4, 152 MB)](https://github.com/nikola031ue/shophub-project-spec/releases/download/demo-2026-12-04/Demo.mp4).
+[Demo video (MP4, 152 MB)](https://github.com/nikola031ue/shophub-project-spec/releases/download/demo-2026-12-04/Demo.mp4).
 It's attached to the [`demo-2026-12-04` release](https://github.com/nikola031ue/shophub-project-spec/releases/tag/demo-2026-12-04)
 because GitHub doesn't accept files over 100 MB in the repository.
 
