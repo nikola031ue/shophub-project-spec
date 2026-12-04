@@ -1,0 +1,18 @@
+[submodule "shophub"]
+	path = shophub
+	url = https://github.com/nikola031ue/shophub-spec.git
+[submodule "shop"]
+	path = shop
+	url = https://github.com/nikola031ue/shop-spec.git
+[submodule "shop-operator"]
+	path = shop-operator
+	url = https://github.com/nikola031ue/shop-operator-spec.git
+[submodule "helm-charts"]
+	path = helm-charts
+	url = https://github.com/nikola031ue/helm-charts-spec.git
+[submodule "kube-state"]
+	path = kube-state
+	url = https://github.com/nikola031ue/kube-state-spec.git
+[submodule "shophub-specs"]
+	path = shophub-specs
+	url = https://github.com/nikola031ue/shophub-specs.git
